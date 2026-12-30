@@ -1,0 +1,101 @@
+#include <stdio.h>
+
+void swap(int *a, int *b);
+
+int main() {
+    int a = 100;
+    int b = 200;
+    printf("\nValue of a before swapping: %d", a);
+    printf("\nValue of b before swapping: %d", b);
+    swap(&a, &b); // Passing addresses
+    printf("\nValue of a after swapping: %d", a);
+    printf("\nValue of b after swapping: %d", b);
+    return 0;
+}
+
+void swap(int *a, int *b) {
+    int temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+```[span_4](start_span)[span_4](end_span)
+
+---
+
+### ii) Demonstrate Dangling Pointer Problem
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *ptr;
+    ptr = (int *)malloc(sizeof(int));
+    *ptr = 10;
+    printf("Value = %d\n", *ptr);
+    free(ptr);
+    /* Do not dereference ptr after free: that would be undefined behavior. */
+    return 0;
+}
+```[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)
+
+---
+
+### iii) Copy One String Into Another Using Pointer
+
+```c
+#include <stdio.h>
+
+int main() {
+    char str1[20], str2[20];
+    char *p, *q;
+    printf("Enter a string: ");
+    scanf("%s", str1);
+    p = str1;
+    q = str2;
+    while (*p != '\0') {
+        *q = *p;
+        p++;
+        q++;
+    }
+    *q = '\0';
+    printf("Copied string = %s", str2);
+    return 0;
+}
+```[span_7](start_span)[span_7](end_span)
+
+---
+
+### iv) Find Number of Lowercase, Uppercase, Digits, and Other Characters Using Pointers
+
+```c
+#include <stdio.h>
+
+int main() {
+    char str[100];
+    char *p;
+    int lower = 0, upper = 0, digit = 0, other = 0;
+    printf("Enter a string: ");
+    scanf("%s", str);
+    p = str;
+    while (*p != '\0') {
+        if (*p >= 'a' && *p <= 'z')
+            lower++;
+        else if (*p >= 'A' && *p <= 'Z')
+            upper++;
+        else if (*p >= '0' && *p <= '9')
+            digit++;
+        else
+            other++;
+        p++;
+    }
+    printf("Lowercase letters = %d\n", lower);
+    printf("Uppercase letters = %d\n", upper);
+    printf("Digits = %d\n", digit);
+    printf("Other characters = %d\n", other);
+    return 0;
+}
+```[span_8](start_span)[span_8](end_span)
+
+Would you like to share the pages for **Week No: 12** (*String manipulations*) next?
