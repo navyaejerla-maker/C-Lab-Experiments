@@ -1,0 +1,182 @@
+#include <stdio.h>
+
+// Function Declaration
+int factorial(int n);
+int ncr(int n, int r);
+
+int main() {
+    int n, r, result;
+    printf("Enter n and r values: ");
+    scanf("%d %d", &n, &r);
+    if (n < 0 || r < 0 || r > n) {
+        printf("Invalid values for n and r.");
+        return 0;
+    }
+    result = ncr(n, r);
+    printf("NCR = %d", result);
+    return 0;
+}
+
+// Function Definition
+int factorial(int n) {
+    int i, fact = 1;
+    for (i = 1; i <= n; i++) {
+        fact = fact * i;
+    }
+    return fact;
+}
+
+// Function Definition
+int ncr(int n, int r) {
+    return factorial(n) / (factorial(r) * factorial(n - r));
+}
+```[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)
+
+---
+
+### ii) Calculate the Factorial of a Number Using a User-Defined Function
+
+```c
+#include <stdio.h>
+
+// Function Declaration
+int factorial(int n);
+
+int main() {
+    int n, result;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    // Function Calling
+    result = factorial(n);
+    printf("Factorial = %d", result);
+    return 0;
+}
+
+// Function Definition
+int factorial(int n) {
+    int i, fact = 1;
+    for (i = 1; i <= n; i++) {
+        fact = fact * i;
+    }
+    return fact;
+}
+```[span_8](start_span)[span_8](end_span)
+
+---
+
+### iii) Calculate Area of a Circle and Perimeter of a Rectangle Using Preprocessor Directives
+
+```c
+#include <stdio.h>
+#define PI 3.14
+
+// Macro to calculate area of circle
+#define AREA(r) (PI * r * r)
+
+// Macro to calculate perimeter of rectangle
+#define PERIMETER(l, b) (2 * (l + b))
+
+int main() {
+    float r, l, b;
+    printf("Enter the radius of circle: ");
+    scanf("%f", &r);
+    printf("Enter the length of rectangle: ");
+    scanf("%f", &l);
+    printf("Enter the breadth of rectangle: ");
+    scanf("%f", &b);
+    printf("\nArea of Circle = %.2f", AREA(r));
+    printf("\nPerimeter of Rectangle = %.2f", PERIMETER(l, b));
+    return 0;
+}
+```[span_9](start_span)[span_9](end_span)
+
+---
+
+### iv) Menu-Driven Calculator Using User-Defined Functions
+
+```c
+#include <stdio.h>
+
+int add(int x, int y) { return x + y; }
+int sub(int x, int y) { return x - y; }
+int mul(int x, int y) { return x * y; }
+float divide(int x, int y) { return (float)x / y; }
+
+int main() {
+    int a, b, choice;
+    do {
+        printf("\n1.Add 2.Subtract 3.Multiply 4.Divide 5.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        if (choice >= 1 && choice <= 4) {
+            printf("Enter two numbers: ");
+            scanf("%d %d", &a, &b);
+        }
+        switch (choice) {
+            case 1:
+                printf("Addition = %d\n", add(a, b));
+                break;
+            case 2:
+                printf("Subtraction = %d\n", sub(a, b));
+                break;
+            case 3:
+                printf("Multiplication = %d\n", mul(a, b));
+                break;
+            case 4:
+                if (b != 0)
+                    printf("Division = %.2f\n", divide(a, b));
+                else
+                    printf("Division by zero is not possible\n");
+                break;
+            case 5:
+                printf("Exit\n");
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (choice != 5);
+    return 0;
+}
+```[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)
+
+---
+
+### v) Maximum and Minimum of Three Numbers Using Functions with Arguments and Return Value
+
+```c
+#include <stdio.h>
+
+int maximum(int a, int b, int c);
+int minimum(int a, int b, int c);
+
+int main() {
+    int a, b, c, max, min;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+    max = maximum(a, b, c);
+    min = minimum(a, b, c);
+    printf("Maximum number = %d\n", max);
+    printf("Minimum number = %d\n", min);
+    return 0;
+}
+
+int maximum(int a, int b, int c) {
+    if (a >= b && a >= c)
+        return a;
+    else if (b >= a && b >= c)
+        return b;
+    else
+        return c;
+}
+
+int minimum(int a, int b, int c) {
+    if (a <= b && a <= c)
+        return a;
+    else if (b <= a && b <= c)
+        return b;
+    else
+        return c;
+}
+```[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span)
+
+Ready for **Week No: 8** whenever you share the next screenshots!
