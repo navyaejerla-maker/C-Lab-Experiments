@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+    double n, result;
+
+    printf("Enter a number to find its square root:");
+    scanf("%lf", &n);
+
+    result = sqrt(n);
+
+    printf("\nThe square root of number %.2lf is %.2lf", n, result);
+
+    return 0;
+}
+#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+    float p, r, t, amount, ci;
+
+    printf("Enter Principal, Rate and Time:");
+    scanf("%f %f %f", &p, &r, &t);
+
+    amount = p * pow((1 + r / 100), t);
+
+    ci = amount - p;
+
+    printf("Compound Interest = %.2f\n", ci);
+
+    printf("Amount = %.2f\n", amount);
+
+    return 0;
+}
+#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+    float a, b, c, s, area;
+
+    printf("Enter three sides of triangle: ");
+    scanf("%f %f %f", &a, &b, &c);
+
+    s = (a + b + c) / 2;
+
+    area = sqrt(s * (s-a) * (s-b) * (s-c));
+
+    printf("Area of triangle = %.2f\n", area);
+
+    return 0;
+}
+#include <stdio.h>
+
+int main()
+{
+    float speed, time, distance;
+
+    printf("Enter speed: ");
+    scanf("%f", &speed);
+
+    printf("Enter time: ");
+    scanf("%f", &time);
+
+    distance = speed * time;
+
+    printf("Distance travelled = %.2f\n", distance);
+
+    return 0;
+}
