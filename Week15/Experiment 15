@@ -1,0 +1,156 @@
+#include <stdio.h>
+
+int main() {
+    int a[10][10], b[10][10], c[10][10];
+    int i, j, row, col;
+    printf("Enter number of rows and columns: ");
+    scanf("%d%d", &row, &col);
+    printf("Enter elements of first matrix:\n");
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < col; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+    printf("Enter elements of second matrix:\n");
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < col; j++) {
+            scanf("%d", &b[i][j]);
+        }
+    }
+    // Addition of two matrices
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < col; j++) {
+            c[i][j] = a[i][j] + b[i][j];
+        }
+    }
+    printf("Sum of two matrices:\n");
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < col; j++) {
+            printf("%d\t", c[i][j]);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```[span_0](start_span)[span_0](end_span)
+
+---
+
+### ii) Multiplication of Two Matrices
+
+```c
+#include <stdio.h>
+
+int main() {
+    int a[10][10], b[10][10], c[10][10];
+    int m, n, p, q, i, j, k;
+    printf("Enter rows and columns of first matrix: ");
+    scanf("%d%d", &m, &n);
+    printf("Enter rows and columns of second matrix: ");
+    scanf("%d%d", &p, &q);
+    if (n != p) {
+        printf("Multiplication is not possible");
+        return 0;
+    }
+    printf("Enter elements of first matrix:\n");
+    for (i = 0; i < m; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+    printf("Enter elements of second matrix:\n");
+    for (i = 0; i < p; i++)
+        for (j = 0; j < q; j++)
+            scanf("%d", &b[i][j]);
+    for (i = 0; i < m; i++)
+        for (j = 0; j < q; j++) {
+            c[i][j] = 0;
+            for (k = 0; k < n; k++)
+                c[i][j] = c[i][j] + a[i][k] * b[k][j];
+        }
+    printf("Resultant Matrix:\n");
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < q; j++)
+            printf("%d\t", c[i][j]);
+        printf("\n");
+    }
+    return 0;
+}
+```[span_1](start_span)[span_1](end_span)[span_2](start_span)[span_2](end_span)
+
+---
+
+### iii) Transpose of a Matrix Using a C Function
+
+```c
+#include <stdio.h>
+
+// Function Declaration
+void transpose(int a[10][10], int row, int col);
+
+int main() {
+    int a[10][10], row, col, i, j;
+    printf("Enter number of rows and columns: ");
+    scanf("%d%d", &row, &col);
+    printf("Enter matrix elements:\n");
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < col; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+    // Function Calling
+    transpose(a, row, col);
+    return 0;
+}
+
+// Function Definition
+void transpose(int a[10][10], int row, int col) {
+    int i, j;
+    printf("Transpose of the matrix:\n");
+    for (i = 0; i < col; i++) {
+        for (j = 0; j < row; j++) {
+            printf("%d ", a[j][i]);
+        }
+        printf("\n");
+    }
+}
+```[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)
+
+---
+
+### iv) Sort Array Elements Using Bubble Sort
+
+```c
+#include <stdio.h>
+
+void bubbleSort(int a[], int n);
+
+int main() {
+    int a[10], n, i;
+    printf("Enter n value for array: ");
+    scanf("%d", &n);
+    printf("Enter array elements:\n");
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+    }
+    bubbleSort(a, n);
+    return 0;
+}
+
+void bubbleSort(int a[], int n) {
+    int i, j, temp;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+    printf("The sorted array elements are:\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+}
+```[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)
+
+Do you have any more pages from your lab record to transcribe?
