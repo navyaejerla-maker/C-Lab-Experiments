@@ -1,0 +1,98 @@
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    long int fact = 1;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        fact = fact * i;
+    }
+
+    printf("Factorial = %ld", fact);
+    return 0;
+}
+```[span_4](start_span)[span_4](end_span)
+
+---
+
+### ii) Check Whether a Given Number Is Prime or Not
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n, i, count = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        if (n % i == 0) {
+            count++;
+        }
+    }
+
+    if (count == 2) {
+        printf("%d is a prime number", n);
+    } else {
+        printf("%d is not a prime number", n);
+    }
+
+    return 0;
+}
+```[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)
+
+---
+
+### iii) Check Whether a Number Is a Palindrome
+
+```c
+#include <stdio.h>
+
+int main() {
+    int n, original, reverse = 0, remainder;
+    printf("Enter an integer number: ");
+    scanf("%d", &n);
+
+    original = n;
+    while (n != 0) {
+        remainder = n % 10;
+        reverse = reverse * 10 + remainder;
+        n = n / 10;
+    }
+
+    if (original == reverse)
+        printf("Given number is a PALINDROME");
+    else
+        printf("Given number is NOT a PALINDROME");
+
+    return 0;
+}
+```[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)
+
+---
+
+### iv) Construct a Pyramid of Numbers
+
+```c
+#include <stdio.h>
+
+int main() {
+    int i, j, n;
+    printf("Enter number of rows: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= n - i; j++)
+            printf(" ");
+        for (j = 1; j <= i; j++)
+            printf("%d ", j);
+        printf("\n");
+    }
+
+    return 0;
+}
+```[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span)
+
+Do you want to share the pages for **Week No: 7** next?
