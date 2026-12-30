@@ -1,0 +1,146 @@
+#include <stdio.h>
+
+struct student {
+    int marks[5];
+    int total;
+    float avg;
+};
+
+int main() {
+    struct student s[100];
+    int n, i, j;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        s[i].total = 0;
+        printf("\nEnter 5 subject marks of student %d:\n", i + 1);
+        for (j = 0; j < 5; j++) {
+            scanf("%d", &s[i].marks[j]);
+            s[i].total = s[i].total + s[i].marks[j];
+        }
+        s[i].avg = s[i].total / 5.0;
+    }
+
+    printf("\nStudent Details\n");
+    for (i = 0; i < n; i++) {
+        printf("\nStudent %d", i + 1);
+        printf("\nTotal = %d", s[i].total);
+        printf("\nAverage = %.2f\n", s[i].avg);
+    }
+
+    return 0;
+}
+```[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)
+
+---
+
+### ii) Copy One Structure Variable to Another Structure of the Same Type
+
+```c
+#include <stdio.h>
+
+struct student {
+    int rollno;
+    char name[20];
+    float marks;
+};
+
+int main() {
+    struct student s1, s2;
+
+    printf("Enter roll number: ");
+    scanf("%d", &s1.rollno);
+    printf("Enter name: ");
+    scanf("%s", s1.name);
+    printf("Enter marks: ");
+    scanf("%f", &s1.marks);
+
+    s2 = s1;
+
+    printf("\nCopied Structure Details:\n");
+    printf("Roll Number = %d\n", s2.rollno);
+    printf("Name = %s\n", s2.name);
+    printf("Marks = %.2f\n", s2.marks);
+
+    return 0;
+}
+```[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)
+
+---
+
+### iii) Define a Structure `Book` With Book ID, Title, Author, and Price, and Display Details
+
+```c
+#include <stdio.h>
+
+struct Book {
+    int bookid;
+    char title[50];
+    char author[50];
+    float price;
+};
+
+int main() {
+    struct Book b;
+
+    printf("Enter Book ID: ");
+    scanf("%d", &b.bookid);
+    printf("Enter Book Title: ");
+    scanf(" %49[^\n]", b.title);
+    printf("Enter Author Name: ");
+    scanf(" %49[^\n]", b.author);
+    printf("Enter Book Price: ");
+    scanf("%f", &b.price);
+
+    printf("\nBook Details\n");
+    printf("Book ID = %d\n", b.bookid);
+    printf("Title = %s\n", b.title);
+    printf("Author = %s\n", b.author);
+    printf("Price = %.2f\n", b.price);
+
+    return 0;
+}
+```[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)
+
+---
+
+### iv) Union Containing an Integer, Character, and Float
+
+```c
+#include <stdio.h>
+
+union data {
+    int i;
+    char ch;
+    float f;
+};
+
+int main() {
+    union data d;
+
+    printf("Enter integer value: ");
+    scanf("%d", &d.i);
+    printf("Integer value = %d\n", d.i);
+
+    printf("\nEnter character: ");
+    scanf(" %c", &d.ch);
+    printf("Character value = %c\n", d.ch);
+
+    printf("\nEnter float value: ");
+    scanf("%f", &d.f);
+    printf("Float value = %.2f\n", d.f);
+
+    printf("\nAfter storing all values:\n");
+    printf("Integer = %d\n", d.i);
+    printf("Character = %c\n", d.ch);
+    printf("Float = %.2f\n", d.f);
+
+    return 0;
+}
+```[span_12](start_span)[span_12](end_span)[span_13](start_span)[span_13](end_span)
+
+**Why the values change:** Unlike a `struct`, where each member has its own separate memory, a `union` shares a single memory location for all its members[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span). Writing to a member (such as `d.ch` or `d.f`) overwrites the shared memory space, leaving earlier members with overwritten/unpredictable representations[span_16](start_span)[span_16](end_span).
+
+Would you like to share the pages for **Week No: 15** (*File operations*) next?
